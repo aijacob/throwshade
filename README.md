@@ -153,13 +153,6 @@ The skill teaches a coding agent to measure the shadows in a mockup before it wr
 npx skills add aijacob/throwshade
 ```
 
-If your agent installs plugins from a marketplace:
-
-```text
-/plugin marketplace add aijacob/throwshade
-/plugin install throwshade@throwshade
-```
-
 Any other agent that can run a command can use `npx throwshade shot.png --json`.
 
 ## In your own code
