@@ -13,6 +13,7 @@
 
 <p align="center">
   <a href="https://github.com/aijacob/throwshade/actions/workflows/ci.yml"><img src="https://github.com/aijacob/throwshade/actions/workflows/ci.yml/badge.svg?branch=main" alt="Test status"></a>
+  <a href="https://www.npmjs.com/package/throwshade"><img src="https://img.shields.io/npm/v/throwshade?color=3d1f78" alt="npm version"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3d1f78" alt="MIT licence"></a>
   <img src="https://img.shields.io/badge/uploads-none-3d1f78" alt="Nothing is uploaded">
   <img src="https://img.shields.io/badge/AI_guessing-none-3d1f78" alt="It measures, it does not guess">
@@ -58,7 +59,7 @@ When you rebuild a design from a picture, an eyedropper gives you the colours an
 **In a terminal**, with Node 20 or newer:
 
 ```bash
-npx github:aijacob/throwshade shot.png
+npx throwshade shot.png
 ```
 
 ```text
@@ -127,10 +128,10 @@ Every answer comes with a confidence rating. On PNG screenshots, the ones marked
 ## Command line
 
 ```bash
-npx github:aijacob/throwshade shot.png                      # every box that casts a shadow
-npx github:aijacob/throwshade shot.png --at 420,300         # the box under one point
-npx github:aijacob/throwshade shot.png --format tailwind    # classes instead of CSS
-npx github:aijacob/throwshade shot.png --json               # for scripts and agents
+npx throwshade shot.png                      # every box that casts a shadow
+npx throwshade shot.png --at 420,300         # the box under one point
+npx throwshade shot.png --format tailwind    # classes instead of CSS
+npx throwshade shot.png --json               # for scripts and agents
 ```
 
 | Option | What it does |
@@ -159,12 +160,12 @@ If your agent installs plugins from a marketplace:
 /plugin install throwshade@throwshade
 ```
 
-Any other agent that can run a command can use `npx github:aijacob/throwshade shot.png --json`.
+Any other agent that can run a command can use `npx throwshade shot.png --json`.
 
 ## In your own code
 
 ```bash
-npm install github:aijacob/throwshade
+npm install throwshade
 ```
 
 ```js
@@ -194,7 +195,7 @@ Chrome blurs shadows differently on a graphics card and in software. Screenshots
 
 ### How do I get the box-shadow from an image?
 
-Open the [web page](https://aijacob.github.io/throwshade/), paste the image and click the box you want. Then press Copy. In a terminal, run `npx github:aijacob/throwshade image.png`.
+Open the [web page](https://aijacob.github.io/throwshade/), paste the image and click the box you want. Then press Copy. In a terminal, run `npx throwshade image.png`.
 
 ### How do I find out which Tailwind shadow a card uses?
 
