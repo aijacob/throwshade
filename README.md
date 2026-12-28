@@ -14,7 +14,7 @@
 <p align="center">
   <a href="https://github.com/aijacob/throwshade/actions/workflows/ci.yml"><img src="https://github.com/aijacob/throwshade/actions/workflows/ci.yml/badge.svg?branch=main" alt="Test status"></a>
   <a href="https://www.npmjs.com/package/throwshade"><img src="https://img.shields.io/npm/v/throwshade?color=3d1f78" alt="npm version"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3d1f78" alt="MIT licence"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache_2.0-3d1f78" alt="Apache 2.0 licence"></a>
   <img src="https://img.shields.io/badge/uploads-none-3d1f78" alt="Nothing is uploaded">
   <img src="https://img.shields.io/badge/AI_guessing-none-3d1f78" alt="It measures, it does not guess">
 </p>
@@ -222,4 +222,10 @@ If it saved you from squinting at a shadow, a star helps other people find it.
 
 ## Licence
 
-MIT, by [Athul Iyju Jacob](https://athuliyjujacob.com) at [Old Port](https://oldport.ae). The web page uses the [Gabarito](https://github.com/naipefoundry/gabarito) typeface under the SIL Open Font License.
+Apache 2.0, by [Athul Iyju Jacob](https://athuliyjujacob.com) at [Old Port](https://oldport.ae). The web page uses the [Gabarito](https://github.com/naipefoundry/gabarito) typeface under the SIL Open Font License.
+
+**Using throwshade in your own project?** If you share it or something built on it, keep the [NOTICE](https://github.com/aijacob/throwshade/blob/main/NOTICE) file with it, as the licence asks. A visible credit is optional and always welcome:
+
+```md
+[![Made with throwshade](https://img.shields.io/badge/made_with-throwshade-3d1f78)](https://github.com/aijacob/throwshade)
+```

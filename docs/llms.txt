@@ -1,6 +1,6 @@
 # throwshade
 
-> Gets the CSS box-shadow and border-radius out of a screenshot by measuring its pixels. Free, MIT licence, by Athul Iyju Jacob.
+> Gets the CSS box-shadow and border-radius out of a screenshot by measuring its pixels. Free, Apache 2.0 licence, by Athul Iyju Jacob.
 
 throwshade takes a PNG or JPEG screenshot, finds the boxes in it, and works out the offset, blur, spread, opacity, colour and layers of each shadow. It measures corner radius and solid borders too. If the shadow comes from Tailwind CSS, Bootstrap, Material UI, Mantine, Chakra UI, Ant Design, Shopify Polaris, GitHub Primer, Atlassian, Fluent 2 or Open Props, it gives the name.
 

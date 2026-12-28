@@ -23,7 +23,7 @@ const jsonld = {
     {
       '@type': 'SoftwareApplication', name: 'throwshade', softwareVersion: version, applicationCategory: 'DeveloperApplication', operatingSystem: 'Any',
       url: 'https://aijacob.github.io/throwshade/', description: 'Gets the CSS box-shadow and border-radius out of a screenshot by measuring its pixels.',
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, license: 'https://opensource.org/license/mit',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, license: 'https://www.apache.org/licenses/LICENSE-2.0',
       author: { '@type': 'Person', name: 'Athul Iyju Jacob', url: 'https://athuliyjujacob.com' },
     },
     { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/`/g, '') } })) },

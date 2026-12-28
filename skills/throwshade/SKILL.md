@@ -1,7 +1,7 @@
 ---
 name: throwshade
 description: Measure the real CSS box-shadow and border-radius of a card, button, dialog or any other box in a screenshot, instead of guessing them by eye. Use when rebuilding a UI from a screenshot, mockup, Dribbble shot or design export, when asked "what shadow is this", "match this shadow" or "copy this card", when checking whether a built page matches a design, or before writing any box-shadow that is meant to look like one in a picture. Needs an image file. Not for inventing a new shadow from scratch.
-license: MIT
+license: Apache-2.0
 ---
 
 # throwshade
