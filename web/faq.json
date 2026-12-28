@@ -21,6 +21,6 @@
   },
   {
     "q": "Can my AI coding agent use it?",
-    "a": "Yes, including Codex, Cursor and others. Install the skill from the GitHub repo and your agent will measure shadows from a mockup instead of inventing them. Any tool that can run a command can use `npx github:aijacob/throwshade shot.png --json`."
+    "a": "Yes, including Codex, Cursor and others. Install the skill from the GitHub repo and your agent will measure shadows from a mockup instead of inventing them. Any tool that can run a command can use `npx throwshade shot.png --json`."
   }
 ]

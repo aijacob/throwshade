@@ -1,7 +1,0 @@
-{
-  "name": "throwshade",
-  "owner": { "name": "Athul Iyju Jacob", "email": "aijacob@oldport.ae" },
-  "plugins": [
-    { "name": "throwshade", "source": "./", "description": "Measure the real box-shadow and border-radius of any box in a screenshot instead of guessing them." }
-  ]
-}

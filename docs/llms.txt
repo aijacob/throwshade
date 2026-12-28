@@ -5,7 +5,7 @@
 throwshade takes a PNG or JPEG screenshot, finds the boxes in it, and works out the offset, blur, spread, opacity, colour and layers of each shadow. It measures corner radius and solid borders too. If the shadow comes from Tailwind CSS, Bootstrap, Material UI, Mantine, Chakra UI, Ant Design, Shopify Polaris, GitHub Primer, Atlassian, Fluent 2 or Open Props, it gives the name.
 
 - Web page, runs in the browser, nothing is uploaded: https://aijacob.github.io/throwshade/
-- Command line: `npx github:aijacob/throwshade shot.png`, one box: `npx github:aijacob/throwshade shot.png --at 420,300`, for scripts and agents: `--json`
+- Command line: `npx throwshade shot.png`, one box: `npx throwshade shot.png --at 420,300`, for scripts and agents: `--json`
 - Output formats: CSS, Tailwind, Figma, SwiftUI, Flutter, React Native, design tokens
 - Source: https://github.com/aijacob/throwshade
 - The box-shadow values of all 11 design systems: https://github.com/aijacob/throwshade/blob/main/SHADOWS.md

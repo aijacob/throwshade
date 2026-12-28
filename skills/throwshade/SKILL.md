@@ -14,7 +14,7 @@ Shadows cannot be read off a picture by looking. Measure them.
 2. Run the tool:
 
    ```bash
-   npx -y github:aijacob/throwshade <picture> --json
+   npx -y throwshade <picture> --json
    ```
 
    This measures every box that casts a shadow. For one box, add a point inside it in picture pixels: `--at 420,300`. If it reports no box there, give a rough rectangle instead: `--box x,y,width,height`. Rough is fine, it finds the edges itself.
