@@ -18,7 +18,7 @@
   "files": ["bin", "src", "skills", "README.md", "LICENSE", "CHANGELOG.md"],
   "engines": { "node": ">=20" },
   "scripts": {
-    "test": "node --test \"test/*.test.mjs\"",
+    "test": "node --test",
     "build": "node scripts/build-web.mjs",
     "bench": "node bench/run.mjs",
     "known": "node scripts/known.mjs"

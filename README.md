@@ -45,7 +45,7 @@ When you rebuild a design from a picture, an eyedropper gives you the colours an
 
 | Way to get a shadow | Works from a picture | Gives real values |
 | --- | :---: | :---: |
-| Box-shadow generator | No, you build a new one with sliders | |
+| Box-shadow generator | No, you build a new one with sliders | Only for the new one |
 | Browser inspector | No, it needs the live page | Yes |
 | Eyedropper | Yes | Colour only |
 | Asking an AI to look at it | Yes | An estimate |
