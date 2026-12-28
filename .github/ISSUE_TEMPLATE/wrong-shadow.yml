@@ -1,0 +1,26 @@
+name: It got a shadow wrong
+description: Send the screenshot and I will look into it.
+labels: [accuracy]
+body:
+  - type: textarea
+    id: shot
+    attributes:
+      label: The screenshot
+      description: Drag the original PNG in here. Please do not crop closer than the end of the shadow.
+    validations: { required: true }
+  - type: textarea
+    id: want
+    attributes:
+      label: The real CSS, if you know it
+      render: css
+  - type: textarea
+    id: got
+    attributes:
+      label: What throwshade said
+      render: css
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes:
+      label: Browser and screen
+      placeholder: Safari 26 on a MacBook, 2x

@@ -1,0 +1,28 @@
+{
+  "name": "throwshade",
+  "version": "1.0.0",
+  "description": "Get the real CSS box-shadow out of a screenshot. Measures offset, blur, spread, opacity, colour, layers and border-radius from the pixels, and names the design-system shadow it matches.",
+  "keywords": ["box-shadow", "css", "screenshot", "css-shadow", "shadow", "box-shadow-extractor", "image-to-css", "screenshot-to-code", "screenshot-to-css", "design-to-code", "design-tokens", "border-radius", "tailwindcss", "tailwind-shadow", "material-ui", "figma", "swiftui", "flutter", "react-native", "eyedropper", "color", "ui", "frontend", "cli", "agent-skill"],
+  "homepage": "https://aijacob.github.io/throwshade/",
+  "repository": { "type": "git", "url": "git+https://github.com/aijacob/throwshade.git" },
+  "bugs": "https://github.com/aijacob/throwshade/issues",
+  "author": "Athul Iyju Jacob <aijacob@oldport.ae> (https://athuliyjujacob.com)",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "throwshade": "bin/throwshade.js" },
+  "exports": {
+    ".": { "browser": "./src/index.js", "default": "./src/node.js" },
+    "./browser": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": ["bin", "src", "skills", "README.md", "LICENSE", "CHANGELOG.md"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "build": "node scripts/build-web.mjs",
+    "bench": "node bench/run.mjs",
+    "known": "node scripts/known.mjs"
+  },
+  "dependencies": { "jpeg-js": "^0.4.4" },
+  "devDependencies": { "esbuild": "^0.25.0", "playwright": "^1.63.0", "sharp": "^0.35.5" }
+}

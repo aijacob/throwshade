@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Old Port demo page</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:760px;background:#eef1f4;font-family:Inter,system-ui,sans-serif;color:#17212b;position:relative;overflow:hidden}
+.a{position:absolute;background:#fff}
+h2{font-size:22px;letter-spacing:-.01em;font-weight:650}
+p{font-size:14px;line-height:1.5;color:#52606d}
+.berth{left:72px;top:84px;width:340px;height:424px;border-radius:20px;overflow:hidden;box-shadow:0 25px 50px -12px rgb(0 0 0/.25)}
+.berth i{display:block;height:216px;background:linear-gradient(#8fc3d8 0 46%,#2f6f8a 46% 48%,#3c86a3 48%);position:relative}
+.berth i:before{content:"";position:absolute;left:52px;top:60px;width:0;height:0;border-left:78px solid transparent;border-bottom:96px solid #fff}
+.berth i:after{content:"";position:absolute;left:36px;top:160px;width:150px;height:22px;background:#d9482b;border-radius:0 0 40px 26px}
+.berth div{padding:22px 24px}
+.berth b{display:block;margin-top:16px;font-size:19px}
+.note{left:484px;top:96px;width:380px;height:104px;border-radius:14px;padding:20px 22px;box-shadow:0 2px 4px rgba(0,0,0,.08),0 12px 32px rgba(0,0,0,.14)}
+.go{left:484px;top:260px;width:214px;height:58px;border-radius:999px;background:#0f6fde;color:#fff;font-weight:600;font-size:16px;display:grid;place-items:center;box-shadow:0 10px 24px rgba(15,111,222,.4)}
+.tide{left:940px;top:96px;width:188px;height:188px;border-radius:0;border:3px solid #17212b;background:#ffd84d;padding:22px;box-shadow:8px 8px 0 #17212b}
+.tide b{font-size:44px;letter-spacing:-.03em}
+.tide p{color:#17212b}
+.log{left:484px;top:392px;width:644px;height:276px;border-radius:12px;padding:24px 26px;box-shadow:0 5px 5px -3px rgba(0,0,0,.2),0 8px 10px 1px rgba(0,0,0,.14),0 3px 14px 2px rgba(0,0,0,.12)}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+td{padding:11px 0;border-top:1px solid #e4e9ee}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.pass{left:72px;top:580px;width:340px;height:88px;border-radius:12px;border:1px solid #d3dbe3;padding:18px 20px;box-shadow:0 1px 3px 0 rgb(0 0 0/.1),0 1px 2px -1px rgb(0 0 0/.1)}
+</style></head><body>
+<div class="a berth"><i></i><div><h2>Berth 14</h2><p style="margin-top:8px">Sheltered, 12 metres, shore power included. Free until Thursday.</p><b>AED 180 a night</b></div></div>
+<div class="a note"><h2 style="font-size:17px">Your berth is confirmed</h2><p style="margin-top:8px">Old Port will hold it until 18:00 on Friday.</p></div>
+<div class="a go">Reserve this berth</div>
+<div class="a tide"><b>1.8 m</b><p style="margin-top:12px">High tide at 16:42. Good time to come in.</p></div>
+<div class="a log"><h2 style="font-size:18px">Arrivals today</h2><table><tr><td>Marea</td><td>Berth 03</td><td>09:10</td></tr><tr><td>North Star</td><td>Berth 09</td><td>11:25</td></tr><tr><td>Saffron</td><td>Berth 14</td><td>14:40</td></tr><tr><td>Lanterna</td><td>Berth 21</td><td>17:05</td></tr></table></div>
+<div class="a pass"><h2 style="font-size:16px">Harbour pass</h2><p style="margin-top:4px">Valid for all of January</p></div>
+</body></html>

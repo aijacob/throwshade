@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>throwshade: get the CSS box-shadow from a screenshot</title>
+<meta name="description" content="Drop in a screenshot, click a card, and copy its real CSS box-shadow. Offset, blur, spread, opacity, colour, layers and border-radius, measured from the pixels. Free, open source, runs in your browser.">
+<link rel="canonical" href="https://aijacob.github.io/throwshade/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="throwshade: get the CSS box-shadow from a screenshot">
+<meta property="og:description" content="Drop in a screenshot, click a card, copy its real box-shadow. Measured from the pixels.">
+<meta property="og:url" content="https://aijacob.github.io/throwshade/">
+<meta property="og:image" content="https://aijacob.github.io/throwshade/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffc738">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffc738'/%3E%3Cpath d='M11 11h12v12H11z' fill='%233d1f78'/%3E%3Cpath d='M7 7h12v12H7z' fill='%23fff'/%3E%3C/svg%3E">
+<script type="application/ld+json">{{JSONLD}}</script>
+<style>
+@font-face{font-family:Gabarito;src:url(data:font/woff2;base64,{{FONT}}) format("woff2");font-weight:400 900;font-display:swap}
+:root{--sun:#ffc738;--shade:#3d1f78;--ink:#221340;--soft:#645a78;--paper:#fff;--wall:#f3f1f8;--line:#d9d3e6;--ok:#0b7a53;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wall);color:var(--ink);font:400 17px/1.55 Gabarito,system-ui,sans-serif}
+a{color:var(--shade);text-underline-offset:3px}
+h1,h2,h3,p{margin:0}
+h2{font-size:clamp(26px,3.2vw,36px);line-height:1.12;font-weight:750;letter-spacing:-.015em;text-wrap:balance}
+button,input,label{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--shade);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+
+.sun{background:var(--sun);padding:20px 0 236px}
+.top{display:flex;justify-content:space-between;gap:20px;font-weight:600}
+.top a{color:var(--ink)}
+.top>*,.top a{white-space:nowrap}
+.top nav{display:flex;gap:22px}
+#mark{font-size:clamp(62px,14.6vw,206px);line-height:.92;font-weight:900;letter-spacing:-.045em;color:#fff;margin:18px 0 0 -.03em;user-select:none}
+.pitch{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 40px;margin-top:38px}
+.pitch p{font-size:clamp(19px,2vw,24px);line-height:1.35;max-width:36ch;font-weight:500;text-wrap:balance}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.btn{border:0;background:var(--shade);color:#fff;font-weight:650;padding:14px 22px;border-radius:12px;cursor:pointer}
+.btn:hover{background:var(--ink)}
+.plain{border:0;background:none;padding:10px 2px;text-decoration:underline;text-underline-offset:4px;font-weight:600;cursor:pointer}
+
+.tool{margin-top:-196px;display:grid;grid-template-columns:minmax(0,1.72fr) minmax(320px,1fr);background:var(--paper);border-radius:18px;box-shadow:14px 14px 0 var(--shade);overflow:hidden}
+#stage{position:relative;background:#e7e3ef;display:grid;align-content:center;min-height:360px;border-right:1px solid var(--line)}
+#stage .pic{position:relative;line-height:0}
+#shot{width:100%;height:auto;display:block}
+#boxes{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:pan-y pinch-zoom}
+#boxes rect{fill:transparent;stroke:var(--shade);stroke-width:1.5;stroke-opacity:0;vector-effect:non-scaling-stroke;cursor:pointer;outline:none}
+#boxes:hover rect{stroke-opacity:.28}
+#boxes rect:hover{stroke-opacity:1;fill:rgb(255 199 56/.16)}
+#boxes rect:focus-visible{outline:none;stroke-opacity:1;stroke-width:4}
+#boxes rect.on{stroke-opacity:1;stroke-width:3}
+#rubber{fill:rgb(255 199 56/.2)!important;stroke-opacity:1!important;stroke-dasharray:6 4}
+#stage.drop:after{content:"Drop it";position:absolute;inset:14px;border:3px dashed var(--shade);border-radius:12px;background:rgb(255 199 56/.92);display:grid;place-items:center;font-size:34px;font-weight:800;line-height:1}
+#status{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);background:var(--ink);color:#fff;font-size:15px;line-height:1.35;padding:7px 12px;border-radius:9px;pointer-events:none}
+#status:empty{display:none}
+
+#result{padding:26px 26px 24px;display:flex;flex-direction:column;gap:16px;min-width:0;transition:opacity .15s}
+#result[aria-busy]{opacity:.45}
+#verdict{font-size:26px;line-height:1.15;font-weight:750;letter-spacing:-.01em;text-wrap:balance}
+#detail{color:var(--soft);font-size:15.5px;line-height:1.45}
+#formats,#scales{display:flex;flex-wrap:wrap;gap:6px;border:0;padding:0;margin:0}
+#formats label,#scales label{cursor:pointer}
+#formats input,#scales input{position:absolute;opacity:0;pointer-events:none}
+#formats span,#scales span{display:block;padding:5px 11px;border-radius:8px;font-size:15px;font-weight:550;border:1px solid var(--line)}
+#formats span:hover,#scales span:hover{border-color:var(--shade)}
+#formats :checked+span,#scales :checked+span{background:var(--shade);border-color:var(--shade);color:#fff}
+#formats :focus-visible+span,#scales :focus-visible+span{outline:3px solid var(--shade);outline-offset:2px}
+.code{position:relative;background:var(--wall);border-radius:12px}
+#code{margin:0;padding:16px 84px 16px 16px;font:500 14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto;min-height:88px}
+#copy{position:absolute;top:10px;right:10px;padding:7px 13px;border-radius:9px;font-size:15px}
+#compare{position:relative;--at:50%;border-radius:12px;overflow:hidden;border:1px solid var(--line);width:min(100%,280px*var(--ratio));aspect-ratio:var(--ratio)}
+#compare canvas{position:absolute;inset:0;width:100%;height:100%}
+#after{clip-path:inset(0 0 0 var(--at))}
+#compare:before{content:"";position:absolute;z-index:1;top:0;bottom:0;left:var(--at);width:2px;margin-left:-1px;background:var(--shade);pointer-events:none}
+#compare b{position:absolute;z-index:1;bottom:8px;font-size:13px;font-weight:600;line-height:1;background:var(--ink);color:#fff;border-radius:6px;padding:5px 8px;pointer-events:none}
+#split{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:2}
+#compare:has(:focus-visible){outline:3px solid var(--shade);outline-offset:3px}
+.density{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:15px;color:var(--soft)}
+
+section{padding:92px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 64px;align-items:start}
+.two>div>p+p,.answers p{margin-top:12px}
+.two>div>p{max-width:62ch}
+.lede{margin-top:14px;color:var(--soft);max-width:46ch}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:11px 12px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:650}
+td+td,th+th{text-align:right;padding-right:0;padding-left:12px}
+pre.cmd{margin:0;background:var(--ink);color:#fff;border-radius:12px;padding:18px 20px;font:500 14.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}
+pre.cmd+p,p+pre.cmd{margin-top:14px}
+.answers{display:grid;gap:30px}
+.answers h3{font-size:20px;line-height:1.3;font-weight:700}
+.answers p{max-width:66ch}
+code{font:500 .9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+footer{padding:84px 0 48px;color:var(--soft)}
+@media (max-width:900px){
+ .tool{grid-template-columns:minmax(0,1fr);box-shadow:8px 8px 0 var(--shade)}
+ #stage{border-right:0;border-bottom:1px solid var(--line);min-height:0}
+ .two{grid-template-columns:minmax(0,1fr)}
+ section{padding-top:68px}
+ .sun{padding-bottom:220px}
+ #status{position:static;border-radius:0;max-width:none}
+}
+@media (max-width:480px){.wrap{width:calc(100% - 32px)}#result{padding:22px 18px}.top{font-size:16px}.top nav{gap:14px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="sun"><div class="wrap">
+  <div class="top"><span>Free and open source</span><nav><a href="#terminal">Command line</a><a href="https://github.com/aijacob/throwshade">GitHub</a></nav></div>
+  <h1 id="mark">throwshade</h1>
+  <div class="pitch">
+    <p>Drop in a screenshot. Click a box. Copy the real CSS box&#8209;shadow it was made with.</p>
+    <div class="acts"><button class="btn" id="choose">Choose a screenshot</button><button class="plain" id="sample" data-src="{{SAMPLE}}">Use the sample</button><input type="file" id="file" accept="image/*" hidden></div>
+  </div>
+</div></header>
+
+<main>
+<div class="wrap tool">
+  <div id="stage"><div class="pic"><canvas id="shot" width="1200" height="760"></canvas><svg id="boxes" viewBox="0 0 1200 760" aria-label="Boxes found in the picture"></svg></div><div id="status" role="status"></div></div>
+  <div id="result" aria-live="polite">
+    <p id="verdict">Reading the sample…</p>
+    <fieldset id="formats" aria-label="Code format"></fieldset>
+    <div class="code"><pre id="code" tabindex="0"></pre><button class="btn" id="copy">Copy</button></div>
+    <div id="compare" hidden><canvas id="before"></canvas><canvas id="after"></canvas><b style="left:8px">Screenshot</b><b style="right:8px">Rebuilt from the CSS</b><input type="range" id="split" min="0" max="100" value="50" aria-label="Slide between the screenshot and the rebuilt shadow"></div>
+    <p id="detail"></p>
+    <div class="density"><span>Screen density</span><fieldset id="scales" aria-label="Screen density"><label><input type="radio" name="scale" value="1"><span>1x</span></label><label><input type="radio" name="scale" value="2"><span>2x</span></label><label><input type="radio" name="scale" value="3"><span>3x</span></label></fieldset></div>
+  </div>
+</div>
+
+<div class="wrap">
+<section class="two">
+  <div><h2>It measures. It doesn’t guess.</h2><p class="lede">People eyeball shadows when they rebuild a design. AI coding tools do too, which is why everything ends up with the same faint grey blur.</p></div>
+  <div>
+    <p>A shadow is a simple formula: a rounded shape, moved, grown, blurred and tinted. throwshade runs that formula backwards. It reads thousands of pixels around the box and searches for the values that paint the same picture, then rounds them to the tidy numbers people type.</p>
+    <p>It knows how Chrome draws blurs on a graphics card and how it draws them in software, which are not the same. It splits stacked shadows into layers. If the answer is a shadow from Tailwind, Material UI, Bootstrap or eight other design systems, it tells you the name. <a href="https://github.com/aijacob/throwshade/blob/main/SHADOWS.md">All 76 shadows it knows</a>.</p>
+    <p>Pasted a retina or phone screenshot? Set the density to 2x or 3x and the numbers follow.</p>
+  </div>
+</section>
+
+<section class="two">
+  <div><h2>How close it gets</h2><p class="lede">{{BENCHINTRO}}</p></div>
+  <div>{{BENCHTABLE}}</div>
+</section>
+
+<section class="two" id="terminal">
+  <div><h2>In your terminal, or your coding agent</h2><p class="lede">The same engine runs from the command line, and as a skill that stops agents from making shadows up.</p></div>
+  <div>
+<pre class="cmd">npx github:aijacob/throwshade shot.png
+npx github:aijacob/throwshade shot.png --at 420,300 --format tailwind
+npx github:aijacob/throwshade shot.png --json</pre>
+    <p>It writes CSS, Tailwind, Figma, SwiftUI, Flutter, React Native and design tokens. <a href="https://github.com/aijacob/throwshade#use-it-with-a-coding-agent">Set it up as a skill</a>.</p>
+  </div>
+</section>
+
+<section class="two">
+  <div><h2>Questions</h2></div>
+  <div class="answers">{{FAQ}}</div>
+</section>
+</div>
+</main>
+<footer><div class="wrap">Made by <a href="https://athuliyjujacob.com">Athul Iyju Jacob</a> at <a href="https://oldport.ae">Old Port</a>. MIT licence. <a href="https://github.com/aijacob/throwshade">Source on GitHub</a>.</div></footer>
+<script type="text/plain" id="worker">{{WORKER}}</script>
+<script>{{APP}}</script>
+</body>
+</html>

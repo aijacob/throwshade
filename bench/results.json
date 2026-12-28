@@ -1,0 +1,125 @@
+{
+  "intro": "I drew 476 boxes with known shadows in real Chrome, took screenshots, and measured them back. “Looks the same” means no sampled pixel was more than 2 levels out of 255 off. When the shadow came from a design system, it got the right name 89.5% of the time.",
+  "total": 476,
+  "same": "98.9%",
+  "exact": "66.2%",
+  "radius": "99.4%",
+  "found": "99.6%",
+  "named": "89.5%",
+  "wrong": 2,
+  "knownCases": 76,
+  "rows": [
+    {
+      "label": "Shadows from 11 design systems",
+      "cases": 76,
+      "same": "100%",
+      "exact": "89.5%",
+      "radius": "100%",
+      "found": "100%"
+    },
+    {
+      "label": "One black shadow",
+      "cases": 40,
+      "same": "97.5%",
+      "exact": "70%",
+      "radius": "100%",
+      "found": "100%"
+    },
+    {
+      "label": "Two stacked shadows",
+      "cases": 40,
+      "same": "100%",
+      "exact": "62.5%",
+      "radius": "100%",
+      "found": "100%"
+    },
+    {
+      "label": "Coloured shadows",
+      "cases": 40,
+      "same": "100%",
+      "exact": "47.5%",
+      "radius": "100%",
+      "found": "100%"
+    },
+    {
+      "label": "Dark pages, with glows",
+      "cases": 40,
+      "same": "100%",
+      "exact": "45%",
+      "radius": "100%",
+      "found": "100%"
+    },
+    {
+      "label": "White card on a white page",
+      "cases": 40,
+      "same": "95%",
+      "exact": "67.5%",
+      "radius": "95%",
+      "found": "97.5%"
+    },
+    {
+      "label": "Cards with a border",
+      "cases": 40,
+      "same": "100%",
+      "exact": "55%",
+      "radius": "100%",
+      "found": "100%"
+    },
+    {
+      "label": "Cards with a photo on top",
+      "cases": 40,
+      "same": "97.5%",
+      "exact": "67.5%",
+      "radius": "100%",
+      "found": "100%"
+    },
+    {
+      "label": "Gradient pages",
+      "cases": 40,
+      "same": "100%",
+      "exact": "52.5%",
+      "radius": "100%",
+      "found": "100%"
+    },
+    {
+      "label": "Cards packed in a row",
+      "cases": 40,
+      "same": "97.5%",
+      "exact": "50%",
+      "radius": "97.5%",
+      "found": "97.5%"
+    },
+    {
+      "label": "Boxes with no shadow",
+      "cases": 40,
+      "same": "100%",
+      "exact": "100%",
+      "radius": "100%",
+      "found": "100%"
+    },
+    {
+      "label": "All of them",
+      "cases": 476,
+      "same": "98.9%",
+      "exact": "66.2%",
+      "radius": "99.4%",
+      "found": "99.6%"
+    },
+    {
+      "label": "Software rendering (CI, Playwright)",
+      "cases": 238,
+      "same": "92.9%",
+      "exact": "46.2%",
+      "radius": "100%",
+      "found": "100%"
+    },
+    {
+      "label": "JPEG at quality 92",
+      "cases": 192,
+      "same": "46.9%",
+      "exact": "21.9%",
+      "radius": "58.3%",
+      "found": "68.8%"
+    }
+  ]
+}

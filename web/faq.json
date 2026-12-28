@@ -1,0 +1,26 @@
+[
+  {
+    "q": "How do I get the box-shadow from a screenshot?",
+    "a": "Paste the screenshot into this page and click the card or button. throwshade finds the edges of the box, measures how the colour fades around it, and gives you the `box-shadow` and `border-radius` that paint the same pixels."
+  },
+  {
+    "q": "Do my screenshots get uploaded?",
+    "a": "No. Everything runs in your browser. The page has no server, no tracking and no sign-in, and it still works if you save it and open it offline."
+  },
+  {
+    "q": "Is the answer exactly what the designer typed?",
+    "a": "Often, and it always tells you how well it fits. Two different shadows can paint the same pixels, for example black at 10% and dark grey at 11%. When that happens you get the simpler one, or the design-system shadow if one matches."
+  },
+  {
+    "q": "Which screenshots work best?",
+    "a": "A PNG straight from your screen, at its original size, with some empty page around the box. JPEG is hit and miss: about half of my JPEG tests came out right, so check the confidence. Pictures that were resized, filtered or photographed off a screen will not give reliable numbers."
+  },
+  {
+    "q": "What can’t it do?",
+    "a": "Inset shadows, text shadows, rotated boxes and shadows that fall on a photo. It reads outer shadows on straight, rounded or pill-shaped boxes, over a plain colour or a gradient."
+  },
+  {
+    "q": "Can my AI coding agent use it?",
+    "a": "Yes, including Codex, Cursor and others. Install the skill from the GitHub repo and your agent will measure shadows from a mockup instead of inventing them. Any tool that can run a command can use `npx github:aijacob/throwshade shot.png --json`."
+  }
+]

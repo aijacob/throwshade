@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aijacob.github.io/throwshade/sitemap.xml
